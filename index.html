@@ -6513,7 +6513,7 @@ const Book=(()=>{
       <p class="tag"${s.he?"":` dir="ltr"`}>${s.a||""}</p>
       <div class="bk-meta"><span class="bk-lv lv${s.lv}">${LV[s.lv][0]}</span>${s.ts?`<span>משקל <bdi dir="ltr">${s.ts}</bdi></span>`:""}${s.capo?`<span>בדף המקורי: קאפו בסריג ${s.capo}</span>`:""}
       <button class="chip" data-bk="fav" aria-pressed="${fav}">${fav?"♥ שמור":"♡ לשמור"}</button></div>
-      <div class="row"><a class="btn music" href="https://drive.google.com/file/d/${s.f}/view" target="_blank" rel="noopener">לפתוח את הדף המלא, עם המילים</a></div>
+      <div class="row"><a class="btn music" href="https://drive.google.com/file/d/${s.f}/view" target="_blank" rel="noopener">לפתוח את הדף המלא, עם המילים</a><a class="btn" href="https://www.ultimate-guitar.com/search.php?search_type=title&amp;value=${encodeURIComponent((s.he?s.t:s.t+" "+(s.a||"")).trim())}" target="_blank" rel="noopener">לחפש ב-Ultimate Guitar</a></div>
       <section class="sec trbox"><h2>הסולם</h2>
       <div class="bk-tr"><button class="btn small" data-bk="tr:-1" aria-label="להוריד חצי טון">−</button><span id="bk-k">${k===0?"כמו בדף המקורי":(k>0?"גבוה":"נמוך")+(Math.abs(k)===1?" בחצי טון":` ב-${Math.abs(k)} חצאי טונים`)}</span><button class="btn small" data-bk="tr:1" aria-label="להעלות חצי טון">+</button>${k?`<button class="btn small" data-bk="tr0">חזרה למקור</button>`:""}</div>
       ${capoNow?`<p class="note-text">כדי שזה יישמע כמו המקור, שמים קאפו בסריג ${capoNow}.</p>`:""}
