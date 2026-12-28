@@ -187,6 +187,49 @@ h1[tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:no-preference){:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-cards>*,:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-tiles>*,:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-dash>*{animation:pkIn .45s cubic-bezier(.2,.8,.2,1) both}
  :root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-dash>:nth-child(2),:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-cards>:nth-child(2),:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-tiles>:nth-child(2){animation-delay:.06s}
  :root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-cards>:nth-child(3),:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-tiles>:nth-child(3){animation-delay:.12s}:root[data-design="fret"]:not([data-contrast="high"]):not([data-still="1"]) .fh-tiles>:nth-child(n+4){animation-delay:.18s}}
+
+/* chord lab: strum direction and vibrating strings */
+.fh-labwrap{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:stretch}
+.fh-strum{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;border-radius:10px;background:#2a2820;border:1px solid var(--outline)}
+.fh-arrow{font-size:1.6rem;font-weight:900;color:var(--lime)}.fh-strum small{writing-mode:vertical-rl;direction:ltr;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.fh-arrow.go.down{animation:fhSweepUp .5s ease-out}.fh-arrow.go.up{animation:fhSweepDown .5s ease-out}
+@keyframes fhSweepUp{from{transform:translateY(60px);opacity:.2}to{transform:none;opacity:1}}
+@keyframes fhSweepDown{from{transform:translateY(-60px);opacity:.2}to{transform:none;opacity:1}}
+.fh-board button.vib:before,.fh-neck button.vib:before{animation:fhVib 1s var(--vd,0s) ease-out both;background:var(--lime)}
+@keyframes fhVib{0%{transform:translateY(0);box-shadow:0 0 0 transparent}8%{transform:translateY(-2.4px);box-shadow:0 0 10px #d8f85a}16%{transform:translateY(2.2px)}24%{transform:translateY(-1.8px)}34%{transform:translateY(1.4px)}46%{transform:translateY(-1px)}60%{transform:translateY(.6px)}78%{transform:translateY(-.3px)}100%{transform:translateY(0);box-shadow:0 0 0 transparent}}
+.fh-dir{display:flex;gap:4px;padding:4px;border:1px solid var(--outline);border-radius:12px;background:#171710}
+.fh-dir button{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:6px 12px;min-height:40px;font-weight:700}
+.fh-dir button[aria-pressed="true"]{background:var(--lime);color:#16150e}
+.fh-hint{margin:10px 0 0}
+/* the whole neck, prominent on the home page */
+.fh-neckwrap{margin-top:22px;border:1px solid #4a4630;border-radius:20px;padding:22px;background:linear-gradient(160deg,#23211a,#1a1914 60%);box-shadow:0 0 0 1px #d8f85a10,0 20px 50px #0005}
+.fh-nhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.fh-nhead h2{font-size:clamp(22px,2.6vw,30px);margin:8px 0 4px;letter-spacing:-.04em}
+.fh-neckscroll{overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.fh-neck{position:relative;min-width:640px;display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(6,32px);padding:8px 0;border-radius:12px;background:linear-gradient(180deg,#3b3126,#261f19);border:1px solid #514336}
+.fh-neck[data-lefty]{transform:scaleX(-1)}.fh-neck[data-lefty] .fh-ndot{transform:scaleX(-1)}
+.fh-neck button{position:relative;display:grid;place-items:center;min-width:0;background:transparent;border:0;border-right:2px solid #9a8b7680;z-index:1;padding:0}
+.fh-neck button:nth-child(13n+1){border-right:5px solid #e5c8a3}
+.fh-neck button:before{position:absolute;content:"";top:50%;left:0;right:0;height:var(--w);background:#d7cbb8a0;z-index:-1}
+.fh-neck button:hover{background:#e8ff7a1c}
+.fh-ndot{min-width:28px;height:26px;padding:0 5px;border-radius:13px;display:grid;place-items:center;background:var(--lime);color:#16150e;font-weight:800;font-size:12px;box-shadow:0 0 14px #d8f85a55}
+.fh-inlays{position:absolute;inset:0;display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));pointer-events:none;z-index:0}
+.fh-inlays i{grid-column:calc(var(--f) + 1);grid-row:1;align-self:center;justify-self:center;width:12px;height:12px;border-radius:50%;background:#e9e0cc40;margin-top:0}
+.fh-inlays i.dbl{box-shadow:0 -64px 0 #e9e0cc40,0 64px 0 #e9e0cc40;background:transparent}
+.fh-nnums{min-width:640px;display:grid;grid-template-columns:34px repeat(var(--n),minmax(0,1fr));text-align:center;color:var(--muted);font-size:11px;padding-top:4px}
+.fh-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fh-mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;border:1px solid var(--outline);background:#1a1914;color:var(--fg);border-radius:14px;padding:13px 15px;min-height:70px;transition:transform .18s,border-color .18s}
+.fh-mode b{font-size:17px}.fh-mode small{color:var(--muted);font-size:13px}
+.fh-mode:hover{transform:translateY(-3px);border-color:var(--lime)}
+.fh-mode.main{background:var(--lime);color:#16150e;border-color:var(--lime);box-shadow:0 6px 26px #d8f85a26}.fh-mode.main small{color:#3a3a20}
+.fh-steps{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:6px;scroll-snap-type:x proximity}
+.fh-step{flex:0 0 112px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;border:1px solid var(--outline);background:#1a1914;color:var(--fg);border-radius:12px;padding:9px 10px;min-height:84px}
+.fh-step b{font-size:16px;color:var(--lime)}.fh-step small{font-size:12px;line-height:1.25;color:var(--fg)}.fh-step span{font-size:11px;color:var(--lime);margin-top:auto}
+.fh-step.here{border-color:var(--lime);background:#262518;box-shadow:0 0 0 3px #d8f85a1c}
+.fh-step.locked{opacity:.6}.fh-step.locked b{color:var(--muted)}
+@media(max-width:860px){.fh-modes{grid-template-columns:1fr}.fh-neckwrap{padding:16px}.fh-nhead .fh-link{display:none}}
+@media(prefers-reduced-motion:reduce){.fh-board button.vib:before,.fh-neck button.vib:before,.fh-arrow.go{animation:none!important}}
+:root[data-still="1"] .fh-board button.vib:before,:root[data-still="1"] .fh-neck button.vib:before{animation:none!important}
 </style></head><body>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -6794,16 +6837,42 @@ const FHome=(()=>{
   function fretboard(ck){
     const ch=Coach.CH[ck];let rows="";
     for(let s=1;s<=6;s++){for(let f=0;f<=4;f++){const fr=ch.fr[s],hit=fr===f,mute=fr===null&&f===0;
-      rows+=`<button style="--w:${(.7+(s-1)*.35).toFixed(2)}px" data-fh="note:${s}:${f}" aria-label="מיתר ${s}, ${f?`סריג ${f}`:"פתוח"}${hit?", חלק מהאקורד":""}">${hit?`<span class="fh-dot">${f===0?"○":ch.lf[s]||""}</span>`:mute?`<span class="fh-x" aria-hidden="true">×</span>`:""}</button>`}}
+      rows+=`<button style="--w:${(.7+(s-1)*.35).toFixed(2)}px" data-row="${s}" data-fh="note:${s}:${f}" aria-label="מיתר ${s}, ${f?`סריג ${f}`:"פתוח"}${hit?", חלק מהאקורד":""}">${hit?`<span class="fh-dot">${f===0?"○":ch.lf[s]||""}</span>`:mute?`<span class="fh-x" aria-hidden="true">×</span>`:""}</button>`}}
     return`<div class="fh-chips" role="group" aria-label="בחירת אקורד">${LAB.map(c=>`<button class="fh-chip${c===chosen?" on":""}" data-fh="ch:${c}" aria-pressed="${c===chosen}">${c}</button>`).join("")}</div>
-      <div class="fh-board" dir="ltr"${DB.set.lefty?` style="transform:scaleX(-1)"`:""}>${rows}</div><div class="fh-nums" dir="ltr"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>`;
+      <div class="fh-labwrap"><div class="fh-board" dir="ltr"${DB.set.lefty?` style="transform:scaleX(-1)"`:""}>${rows}</div>
+      <div class="fh-strum" aria-hidden="true"><span class="fh-arrow ${dir==="U"?"up":"down"}" id="fh-arrow">${dir==="U"?"↓":"↑"}</span><small id="fh-ord">${dir==="U"?"1→6":"6→1"}</small></div></div>
+      <div class="fh-nums" dir="ltr"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div>`;
   }
-  function playChord(){if(!audio())return;cutSched();const ch=Coach.CH[chosen];[6,5,4,3,2,1].filter(s=>ch.fr[s]!=null).forEach((s,i)=>pluck(OPEN[s]-12+ch.fr[s],i*.07,.75))}
+  let dir="D";
+  function vibrate(root,s,delay){if(reduced())return;const bs=[...root.querySelectorAll(`[data-row="${s}"]`)];
+    bs.forEach(b=>{b.classList.remove("vib");void b.offsetWidth;b.style.setProperty("--vd",delay+"s");b.classList.add("vib")});
+    setTimeout(()=>bs.forEach(b=>b.classList.remove("vib")),(delay+1.1)*1000)}
+  function playChord(){if(!audio())return;cutSched();const ch=Coach.CH[chosen],gap=.07;let ss=[6,5,4,3,2,1].filter(s=>ch.fr[s]!=null);if(dir==="U")ss=ss.reverse();
+    const lab=document.getElementById("fh-lab");ss.forEach((s,i)=>{pluck(OPEN[s]-12+ch.fr[s],i*gap,dir==="U"?.62:.75);if(lab)vibrate(lab,s,i*gap)});
+    const ar=document.getElementById("fh-arrow");if(ar&&!reduced()){ar.classList.remove("go");void ar.offsetWidth;ar.classList.add("go")}}
   function lessonCard(l,i,k){
     const o=isOpen(i),st=bestStars(l.id),art=ART[k%3];
     const vis=art==="chord"?`<div class="fh-big"><bdi dir="ltr">${(l.notes[0]&&l.notes[0].key||"E").replace(/\d/g,"")}</bdi></div>`:art==="rhythm"?`<div class="fh-rhythm">${[24,50,34,78,45,62,28,49,22].map(h=>`<i style="--h:${h}px"></i>`).join("")}</div>`:`<div class="fh-pick"></div>`;
     return`<button class="fh-lesson" ${o?`data-level="${l.id}"`:`data-locked="${i}"`}><div class="fh-art fh-art${k%3+1}" aria-hidden="true">${vis}</div><h3>שלב ${l.id} · ${l.title}</h3>
       <div class="fh-meta"><span>${namesOf(l)}</span><span>${!o?"🔒 נעול":st?`${"★".repeat(st)}${"☆".repeat(3-st)}`:"▶"}</span></div><div class="fh-bar"><span style="width:${st/3*100}%"></span></div></button>`;
+  }
+  const HE={C:"דו",D:"רה",E:"מי",F:"פה",G:"סול",A:"לה",B:"סי"};
+  const short=n=>(DB.sys==="abc"?n.L:HE[n.L])+(n.acc>0?"♯":n.acc<0?"♭":"");
+  function neckSection(cur,ci){
+    const FR=12,spots={};
+    for(const n of cur.notes)for(const p of positions(n.m,cur.win||[0,4]))spots[p.s+":"+p.f]=n;
+    let cells="";
+    for(let s=1;s<=6;s++)for(let f=0;f<=FR;f++){const n=spots[s+":"+f];
+      cells+=`<button style="--w:${(.7+(s-1)*.38).toFixed(2)}px" data-row="${s}" data-fh="note:${s}:${f}" aria-label="מיתר ${s}, ${f?`סריג ${f}`:"פתוח"}${n?`, התו ${plain(n)}`:""}">${n?`<span class="fh-ndot">${short(n)}</span>`:""}</button>`}
+    const inl=[3,5,7,9,12].map(f=>`<i style="--f:${f}"${f===12?` class="dbl"`:""}></i>`).join("");
+    const nums=Array.from({length:FR+1},(_,f)=>`<span>${f}</span>`).join("");
+    const path=LEVELS.map((l,i)=>{const o=isOpen(i),st=bestStars(l.id);return`<button class="fh-step${l===cur?" here":""}${o?"":" locked"}" ${o?`data-level="${l.id}"`:`data-locked="${i}"`} title="${l.title}"><b>${o?l.id:"🔒"}</b><small>${l.title}</small><span aria-label="${st} כוכבים">${"★".repeat(st)}${"☆".repeat(3-st)}</span></button>`}).join("");
+    return`<section class="fh-neckwrap" aria-labelledby="fh-neckt"><div class="fh-nhead"><div><div class="fh-tag">התווים על הגיטרה</div><h2 id="fh-neckt">לומדים את התווים לכל אורך הצוואר</h2>
+      <p class="fh-muted">${LEVELS.length} שלבים, מהמיתר הראשון ועד סריג 12. עכשיו: שלב ${cur.id}, ${cur.title}. לחצו על תו כדי לשמוע אותו.</p></div>
+      <button class="fh-link" data-go="map">מפת השלבים</button></div>
+      <div class="fh-neckscroll"><div class="fh-neck" dir="ltr" style="--n:${FR}"${DB.set.lefty?` data-lefty="1"`:""}>${cells}<div class="fh-inlays" aria-hidden="true">${inl}</div></div><div class="fh-nnums" dir="ltr" style="--n:${FR}">${nums}</div></div>
+      <div class="fh-modes">${Object.entries(MODES).map(([k,m],i)=>`<button class="fh-mode${i===0?" main":""}" data-start="${k}" data-lid="${cur.id}"><b>${m.t}</b><small>${m.d}</small></button>`).join("")}</div>
+      <div class="fh-steps" role="list" aria-label="כל השלבים">${path}</div></section>`;
   }
   function tile(go,ic,t,d){return`<button class="fh-tile" data-go="${go}"><span class="fh-tico" aria-hidden="true">${ic}</span><b>${t}</b><small>${d}</small></button>`}
   function render(){
@@ -6820,10 +6889,12 @@ const FHome=(()=>{
         <h2>הצליל הראשון.<br><span>מתחילים לנגן.</span></h2><p>${cur.about||`שלב ${cur.id}: ${cur.title}. קוראים תווים מהחמשה ומנגנים אותם על הגיטרה.`}</p>
         <button class="fh-primary hero-cta" data-level="${cur.id}"><span aria-hidden="true">▶</span> ${total?`ממשיכים לשלב ${cur.id}`:"מתחילים לנגן"}</button><span class="fh-subtle">שלב ${cur.id} · ${cur.title}</span></div>
         <div class="fh-num" dir="ltr" aria-hidden="true"><span>${String(cur.id).padStart(2,"0")}</span> / ${LEVELS.length}</div></section>
+      ${neckSection(cur,ci)}
       <div class="fh-head"><h2>התרגול של היום</h2><button class="fh-link" data-go="book">לשירון האקורדים</button></div>
       <div class="fh-dash"><section class="fh-panel"><div class="fh-ptop"><div><h3>מעבדת אקורדים</h3><div class="fh-muted">בחרו אקורד ולחצו על המיתרים</div></div><span class="fh-tag">תרגול חופשי</span></div>
         <div id="fh-lab">${fretboard(chosen)}</div>
-        <div class="fh-foot"><span class="fh-muted">הנקודות מסמנות את מיקום האצבעות, והמספר הוא האצבע</span><button class="fh-play" data-fh="play">♪ להשמיע אקורד</button></div></section>
+        <div class="fh-foot"><div class="fh-dir" role="group" aria-label="כיוון הפריטה"><button data-fh="dir:D" aria-pressed="${dir==="D"}"><b aria-hidden="true">↓</b> פריטה למטה</button><button data-fh="dir:U" aria-pressed="${dir==="U"}"><b aria-hidden="true">↑</b> פריטה למעלה</button></div><button class="fh-play" data-fh="play">♪ להשמיע אקורד</button></div>
+        <p class="fh-muted fh-hint">${dir==="U"?"פריטה למעלה: מהמיתר הדק (1) אל העבה (6).":"פריטה למטה: מהמיתר העבה (6) אל הדק (1)."} הנקודות מסמנות את מיקום האצבעות, והמספר הוא האצבע.</p></section>
       <section class="fh-panel fh-goal"><div class="fh-ptop"><h3>היעד היומי</h3><span class="fh-muted">${DAILY_GOAL} דקות</span></div>
         <div class="fh-ringwrap"><div class="fh-ring" style="--p:${pct}%" role="img" aria-label="${min} דקות מתוך ${DAILY_GOAL}"><div><span>${min}</span>/${DAILY_GOAL}<small>דקות תרגול</small></div></div>
         <div><strong>${min>=DAILY_GOAL?"היעד הושלם!":min?"כל הכבוד!":"הצעד הראשון"}</strong><div class="fh-muted">קצת בכל יום עושה את ההבדל.</div><div class="fh-stats"><span>★ <b dir="ltr">${total}/${LEVELS.length*3}</b> כוכבים</span><span>♫ <b>${DB.read}</b> תווים</span></div></div></div>
@@ -6846,7 +6917,8 @@ const FHome=(()=>{
   app.addEventListener("click",e=>{if(!document.querySelector("main.fhome"))return;const b=e.target.closest("[data-fh]");if(!b)return;const[k,a,c]=b.dataset.fh.split(":");
     if(k==="ch"){chosen=a;const l=document.getElementById("fh-lab");if(l)l.innerHTML=fretboard(chosen);playChord()}
     else if(k==="play")playChord();
-    else if(k==="note"){if(audio())pluck(OPEN[+a]-12+(+c),0,.85)}});
+    else if(k==="dir"){dir=a;document.querySelectorAll('[data-fh^="dir:"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.fh===b.dataset.fh));const h=document.querySelector(".fh-hint");if(h)h.textContent=(dir==="U"?"פריטה למעלה: מהמיתר הדק (1) אל העבה (6).":"פריטה למטה: מהמיתר העבה (6) אל הדק (1).")+" הנקודות מסמנות את מיקום האצבעות, והמספר הוא האצבע.";const ar=document.getElementById("fh-arrow");if(ar){ar.className="fh-arrow "+(dir==="U"?"up":"down");ar.textContent=dir==="U"?"↓":"↑"}const od=document.getElementById("fh-ord");if(od)od.textContent=dir==="U"?"1→6":"6→1";playChord()}
+    else if(k==="note"){if(audio()){pluck(OPEN[+a]-12+(+c),0,.85);const root=b.closest(".fh-board,.fh-neck");if(root)vibrate(root,+a,0)}}});
   return{render};
 })();
 
