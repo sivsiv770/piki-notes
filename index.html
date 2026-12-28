@@ -1,4 +1,24 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Piki Notes | פיקי והתווים</title><meta name="theme-color" content="#151410">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* ear & rhythm */
+.ear-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ear-card{display:flex;flex-direction:column;gap:6px;text-align:start;padding:16px;border-radius:16px;border:1px solid var(--line,#0002);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.ear-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0002}.ear-card b{font-size:1.15em}.ear-card small{opacity:.8;line-height:1.5}.ear-best{font-size:.85em;opacity:.75;margin-top:auto}
+.ear-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ear-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.ear-opt{min-height:54px;font-size:1.05em}.ear-opt.good{background:#1f8a4c!important;color:#fff!important;border-color:#1f8a4c!important}.ear-opt.bad{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
+.ear-fb{min-height:1.6em;font-weight:600}.ear-score{font-size:1.3em}.ear-score b{font-size:2em}
+.rh-bar{display:flex;gap:6px;padding:14px;border-radius:14px;background:#0000000d;border-inline:3px solid currentColor;margin:10px 0}
+.rh-it{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:34px;padding:6px 2px;border-radius:10px;background:#ffffff14}
+.rh-it.rest{opacity:.7}.rh-it small{font-size:.8em;opacity:.8}
+.rh-live{display:flex;flex-direction:column;align-items:center;gap:12px;margin:12px 0}.rh-count{font-size:1.5em;font-weight:700;min-height:1.5em}
+.rh-tap{width:min(260px,80vw);height:150px;border-radius:26px;border:0;font:inherit;font-size:1.3em;font-weight:700;color:#fff;background:linear-gradient(160deg,#c9772f,#8b4a17);box-shadow:0 8px 0 #5e300c;cursor:pointer;touch-action:manipulation;user-select:none}
+.rh-tap.hit{animation:rhhit .14s}@keyframes rhhit{50%{transform:translateY(5px);box-shadow:0 3px 0 #5e300c}}
+.rh-res{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.rh-m{padding:3px 9px;border-radius:99px;font-size:.9em;background:#0002}.rh-m.ok{background:#1f8a4c;color:#fff}.rh-m.miss{background:#b3261e;color:#fff}.rh-m.early,.rh-m.late{background:#c98a00;color:#1a1200}
+.mt-bpm{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}.mt-bpm b{display:block;font-size:3.2em;line-height:1;font-variant-numeric:tabular-nums}.mt-bpm small{opacity:.75}
+.mt-range{width:100%;margin:12px 0}.mt-beats{display:flex;justify-content:center;gap:12px;margin:10px 0 16px}.mt-beats i{width:22px;height:22px;border-radius:50%;background:#0002;transition:background .05s,transform .05s}.mt-beats i.on{background:#c9772f;transform:scale(1.25)}.mt-beats i.on:first-child{background:#e4a33c}
+.mt-num{width:4.6em;font:inherit;padding:2px 4px}
+@media (prefers-reduced-motion:reduce){.ear-card,.rh-tap.hit,.mt-beats i{animation:none;transition:none}}
+</style><title>Piki Notes | פיקי והתווים</title><meta name="theme-color" content="#151410">
 <meta name="claude:search" content="אפליקציה ללימוד גיטרה בעברית: משחק קריאת תווים, שירים ושיעורי פריטה עם זיהוי צלילים במיקרופון, אקדמיית תאוריה על צוואר הגיטרה עם 17 מודולים ותרגולים, תמלול מוזיקה לתווים ועורך טאבים. מראה במה כהה עם כרטיסים צבעוניים ודמות פיקי.">
 <style id="fret">
 :root[data-design="fret"] .pk-logo{direction:ltr;flex-direction:row-reverse;justify-content:flex-start}:root[data-design="fret"] .pk-word{text-align:right;min-width:0;flex:1}:root[data-design="fret"] .pk-word b{font-size:1.75rem!important}:root[data-design="fret"] .pk-word .pk-en{letter-spacing:.06em;font-size:.55rem!important;font-weight:700;margin-top:6px!important;white-space:nowrap}:root[data-design="fret"] .pk-word small:last-child{direction:rtl;text-align:right}
@@ -1260,7 +1280,7 @@ function fretboard(win,lefty){
 const app=document.getElementById("app"),live=document.getElementById("live");
 function announce(t){live.textContent="";setTimeout(()=>live.textContent=t,30)}
 function show(html){stopAll();app.innerHTML=html;scrollTo(0,0);const h=app.querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
-function stopAll(){if(G){G.over=true;if(G.ro)try{G.ro.disconnect()}catch(e){}G=null}Mic.stop();try{cutSched()}catch(e){}if(typeof DV!=="undefined"&&DV.rec){try{DV.rec.r.discard=true;DV.rec.r.stop()}catch(e){}DV.rec=null}if(LASTREC){try{if(LASTREC.mr.state!=="inactive"){LASTREC.discard=true;LASTREC.stop()}}catch(e){}LASTREC=null}trStop(true);if(typeof Ed!=="undefined")Ed.stop();if(typeof Lesson!=="undefined")Lesson.stop();if(typeof Hwy!=="undefined")Hwy.stop();if(typeof FP!=="undefined")FP.stop();if(typeof TH!=="undefined")TH.stop();if(typeof Coach!=="undefined")Coach.stop();if(typeof Book!=="undefined")Book.stop()}
+function stopAll(){if(G){G.over=true;if(G.ro)try{G.ro.disconnect()}catch(e){}G=null}Mic.stop();try{cutSched()}catch(e){}if(typeof DV!=="undefined"&&DV.rec){try{DV.rec.r.discard=true;DV.rec.r.stop()}catch(e){}DV.rec=null}if(LASTREC){try{if(LASTREC.mr.state!=="inactive"){LASTREC.discard=true;LASTREC.stop()}}catch(e){}LASTREC=null}trStop(true);if(typeof Ed!=="undefined")Ed.stop();if(typeof Lesson!=="undefined")Lesson.stop();if(typeof Hwy!=="undefined")Hwy.stop();if(typeof FP!=="undefined")FP.stop();if(typeof TH!=="undefined")TH.stop();if(typeof Coach!=="undefined")Coach.stop();if(typeof Ear!=="undefined")Ear.stop();if(typeof Book!=="undefined")Book.stop()}
 function bestStars(id){const s=DB.stars[id]||{};return Math.max(0,...Object.values(s))}
 function isOpen(i){return i===0||DB.set.open||bestStars(LEVELS[i-1].id)>=1}
 function currentLevel(){for(let i=0;i<LEVELS.length;i++)if(isOpen(i)&&bestStars(LEVELS[i].id)===0)return LEVELS[i];
@@ -4862,6 +4882,7 @@ function home(){
       ${tool("train",icn("target"),"האימון של פיקי","התווים שעוד קשים לך",1)}
       ${tool("book",icn("note"),"שירון אקורדים",`${Book.DATA.length} שירים לנגן`,1)}
       ${tool("coach",icn("hand"),"מאמן הנגינה","מעברי אקורדים, מקצבים ותרגול נכון",1)}
+      ${tool("ear",icn("tune"),"אוזן וקצב","משחקי שמיעה, קריאת קצב ומטרונום",1)}
       </div><h3>כלים</h3><div class="tools-grid">
       ${tool("dict",icn("book"),"מילון תווים","כל התווים")}
       ${tool("tuner",icn("tune"),"כיוון הגיטרה","מיתר אחר מיתר")}
@@ -6651,6 +6672,182 @@ const Coach=(()=>{
   const level=()=>{const c=(DB.coach||{}).chk||{};return Object.keys(c).length};
   return{page:render,stop,active,level,CH,PATS,STAGES,moves,_S:S,sessEnd};
 })();
+/* ---------- ear & rhythm: ear games, tap-along rhythm reading, metronome with a speed trainer ---------- */
+const Ear=(()=>{
+  const E=()=>{let e=DB.ear;if(!e||typeof e!=="object"||Array.isArray(e))e=DB.ear={};if(!e.best||typeof e.best!=="object"||Array.isArray(e.best))e.best={};return e};
+  let S={tab:"ear",game:null,bpm:80,beats:4,acc:true,tr:{on:false,step:4,every:4,to:120},rbpm:70,rlv:0};
+  let G=null,L=null,R=null;
+  const HE=["דו","דו♯","רה","מי♭","מי","פה","פה♯","סול","סול♯","לה","סי♭","סי"],AB=["C","C♯","D","E♭","E","F","F♯","G","G♯","A","B♭","B"];
+  const nn=m=>{const p=((m%12)+12)%12;return DB.sys==="abc"?AB[p]:DB.sys==="sol"?HE[p]:`${HE[p]} <bdi dir="ltr">${AB[p]}</bdi>`};
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  /* ---------- sound ---------- */
+  function click(at,acc){if(!audio())return;const t=ctx.currentTime+at,o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=acc?1600:1050;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.4:.26,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.06);o.connect(g);g.connect(master);o.start(t);o.stop(t+.07)}
+  function wood(at){if(!audio())return;const t=ctx.currentTime+at,o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(500,t+.08);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.45,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.12);o.connect(g);g.connect(master);o.start(t);o.stop(t+.13)}
+  function loopStop(){if(L){clearInterval(L.timer);L.vis.forEach(clearTimeout);L=null}}
+
+  /* ---------- ear games ---------- */
+  const INT=[[2,"סקונדה גדולה","צעד אחד בסולם, כמו דו-רה"],[4,"טרצה גדולה","קפיצה שמחה, כמו דו-מי"],[5,"קוורטה","פתיחה של שיר חתונה, כמו דו-פה"],[7,"קווינטה","קפיצה רחבה וחזקה, כמו דו-סול"],[12,"אוקטבה","אותו תו, רק גבוה יותר"]];
+  const GAMES={
+    hl:{t:"גבוה או נמוך",d:"שומעים שני צלילים. השני גבוה או נמוך מהראשון?",make(){let a=52+Math.floor(Math.random()*16),b;do{b=a+(Math.floor(Math.random()*9)-4)}while(b===a);
+        return{play:()=>{pluck(a,0,.8);pluck(b,.75,.8)},opts:[["up","↑ גבוה יותר"],["down","↓ נמוך יותר"]],ans:b>a?"up":"down",explain:`הראשון ${nn(a)}, השני ${nn(b)}.`}}},
+    note:{t:"איזה תו שמעתי?",d:"מתחילים בתו דו לעזרה, ואז מנגנים תו אחר. מה שמו?",make(){const pool=[0,2,4,5,7,9,11],p=rnd(pool),m=48+p,opts=[...new Set([p,...[...pool].sort(()=>Math.random()-.5)])].slice(0,4).sort((x,y)=>x-y);
+        return{play:()=>{pluck(48,0,.6);pluck(m,.9,.85)},opts:opts.map(x=>[String(x),nn(48+x)]),ans:String(p),explain:`זה היה ${nn(m)}.`}}},
+    int:{t:"מרווחים",d:"שני צלילים, זה אחרי זה. כמה רחוק הם זה מזה?",make(){const it=rnd(INT),a=45+Math.floor(Math.random()*8),pick=[it,...INT.filter(x=>x!==it).sort(()=>Math.random()-.5).slice(0,2)].sort((x,y)=>x[0]-y[0]);
+        return{play:()=>{pluck(a,0,.8);pluck(a+it[0],.8,.8)},opts:pick.map(x=>[String(x[0]),x[1]]),ans:String(it[0]),explain:`${it[1]}: ${it[2]}.`}}},
+    mm:{t:"מז'ור או מינור",d:"שומעים אקורד. הוא נשמע שמח (מז'ור) או עצוב (מינור)?",make(){const r=40+Math.floor(Math.random()*8),min=Math.random()<.5,sh=[0,7,12,min?15:16,19];
+        return{play:()=>sh.forEach((x,i)=>pluck(r+x,i*.05,.7)),opts:[["maj","☀ מז'ור, שמח"],["min","☾ מינור, עצוב"]],ans:min?"min":"maj",explain:`זה היה ${min?"אקורד מינור":"אקורד מז'ור"} על ${nn(r)}.`}}}
+  };
+  function earTab(){
+    if(G)return gameView();
+    const best=E().best;
+    return`<section class="sec"><h2>משחקי שמיעה</h2><p class="note-text">נגן טוב שומע את הצלילים לפני שהוא רואה אותם. כל משחק הוא עשר שאלות קצרות. אפשר לשמוע כל שאלה כמה פעמים שרוצים.</p>
+      <div class="ear-cards">${Object.entries(GAMES).map(([k,g])=>`<button class="ear-card" data-ear="start:${k}"><b>${g.t}</b><small>${g.d}</small><span class="ear-best">${best[k]!=null?`השיא: ${best[k]}/10`:"עוד לא שיחקתם"}</span></button>`).join("")}</div></section>`;
+  }
+  function newQ(){G.q=GAMES[G.k].make();G.answered=false;setTimeout(()=>{if(G&&G.q&&audio())G.q.play()},250)}
+  function gameView(){const g=GAMES[G.k],q=G.q;
+    if(G.i>=10){const old=E().best[G.k];if(old==null||G.ok>old){E().best[G.k]=G.ok;save()}
+      return`<section class="sec trbox ear-game"><h2>${g.t}</h2><p class="ear-score" role="status"><b>${G.ok}</b> מתוך 10</p><p class="note-text">${G.ok>=9?"אוזן מצוינת!":G.ok>=6?"יפה מאוד. עוד סיבוב ותשתפרו.":"השמיעה מתחזקת עם הזמן. נסו שוב, ושמעו כל שאלה כמה פעמים."}</p>
+      <div class="row"><button class="btn main" data-ear="start:${G.k}">עוד סיבוב</button><button class="btn" data-ear="back">לכל המשחקים</button></div></section>`}
+    return`<section class="sec trbox ear-game"><div class="ear-top"><h2>${g.t}</h2><span dir="ltr">${G.i+1}/10 · ✓${G.ok}</span></div><p class="note-text">${g.d}</p>
+      <div class="row"><button class="btn music ear-listen" data-ear="replay">♪ לשמוע שוב</button></div>
+      <div class="ear-opts">${q.opts.map(([v,t])=>`<button class="btn ear-opt" data-ear="ans:${v}"${G.answered?" disabled":""}>${t}</button>`).join("")}</div>
+      <p class="ear-fb" id="ear-fb" role="status"></p><div class="row"><button class="btn small" data-ear="back">יציאה</button></div></section>`;
+  }
+  function answer(v,btn){if(!G||G.answered)return;G.answered=true;const ok=v===G.q.ans;if(ok)G.ok++;
+    document.querySelectorAll(".ear-opt").forEach(b=>{b.disabled=true;const bv=b.dataset.ear.split(":")[1];if(bv===G.q.ans)b.classList.add("good");else if(b===btn)b.classList.add("bad")});
+    const fb=document.getElementById("ear-fb");if(fb)fb.innerHTML=(ok?"✓ נכון! ":"✗ לא הפעם. ")+G.q.explain;
+    if(ok){pluck(76,.05,.4);pluck(83,.15,.4)}
+    setTimeout(()=>{if(!G)return;G.i++;if(G.i<10)newQ();S.keep=true;render()},ok?1100:2200)}
+
+  /* ---------- rhythm tap-along ---------- */
+  /* d: beats of each item; r: rest. one 4/4 bar, played twice after a count-in */
+  const RH=[
+    {t:"ארבעה רבעים",p:[[1],[1],[1],[1]]},
+    {t:"חצאים",p:[[2],[2]]},
+    {t:"רבע, רבע, חצי",p:[[1],[1],[2]]},
+    {t:"עם הפסקה",p:[[1],[1,1],[1],[1]]},
+    {t:"שמיניות",p:[[.5],[.5],[1],[.5],[.5],[1]]},
+    {t:"שלם",p:[[4]]},
+    {t:"חצי ושמיניות",p:[[2],[.5],[.5],[.5],[.5]]},
+    {t:"רבע מנוקד",p:[[1.5],[.5],[1],[1]]},
+    {t:"הפסקה בהתחלה",p:[[1,1],[1],[.5],[.5],[1]]},
+    {t:"מעורב",p:[[.5],[.5],[.5],[.5],[1],[1,1]]}
+  ];
+  const SYM=d=>{const hol=d>=2,stem=d<4,flag=d===.5,dot=d===1.5;
+    return`<svg viewBox="0 0 30 44" width="30" height="44" aria-hidden="true"><ellipse cx="11" cy="35" rx="7" ry="5" transform="rotate(-20 11 35)" fill="${hol?"none":"currentColor"}" stroke="currentColor" stroke-width="2.2"/>${stem?`<path d="M17.6 33V5" stroke="currentColor" stroke-width="2.2"/>`:""}${flag?`<path d="M17.6 5c2 6 9 8 7 17" fill="none" stroke="currentColor" stroke-width="2.4"/>`:""}${dot?`<circle cx="25" cy="35" r="2.4" fill="currentColor"/>`:""}</svg>`};
+  const RSYM=d=>`<svg viewBox="0 0 30 44" width="30" height="44" aria-hidden="true">${d===1?`<path d="M12 6l7 9-6 7 7 9c-5-2-9 0-6 7-6-4-4-10 1-9l-7-8 6-7z" fill="currentColor"/>`:d===2?`<path d="M3 24h24" stroke="currentColor" stroke-width="2"/><rect x="8" y="17" width="14" height="7" fill="currentColor"/>`:`<circle cx="12" cy="16" r="3.4" fill="currentColor"/><path d="M12 19c4 0 7-2 9-5L13 38" fill="none" stroke="currentColor" stroke-width="2.2"/>`}</svg>`;
+  const NAME=(d,r)=>r?({1:"הפסקת רבע",2:"הפסקת חצי",.5:"הפסקת שמינית"})[d]:({4:"תו שלם, 4 ספירות",2:"חצי, 2 ספירות",1.5:"רבע מנוקד, ספירה וחצי",1:"רבע, ספירה אחת",.5:"שמינית, חצי ספירה"})[d];
+  function onsets(p){let t=0;const o=[];for(const [d,r] of p){if(!r)o.push(t);t+=d}return o}
+  function rhythmTab(){
+    const r=RH[S.rlv],best=E().best["rh"+S.rlv];
+    return`<section class="sec"><h2>ספר הקצב</h2><p class="note-text">רואים תיבה, שומעים ארבע ספירות של הכנה, ואז מתופפים את הקצב פעמיים: בכפתור הגדול, בנגיעה במסך או במקש הרווח. בסוף רואים איזו מכה הייתה בזמן.</p>
+      <div class="chips" role="group" aria-label="תרגיל">${RH.map((x,i)=>`<button class="chip" data-ear="rlv:${i}" aria-pressed="${i===S.rlv}">${i+1}. ${x.t}${E().best["rh"+i]>=90?" ✓":""}</button>`).join("")}</div></section>
+      <section class="sec trbox"><h2>${S.rlv+1}. ${r.t}</h2>
+      <div class="rh-bar" dir="ltr">${r.p.map(([d,rest],i)=>`<div class="rh-it${rest?" rest":""}" style="flex:${d}" id="rh-${i}" title="${NAME(d,rest)}"><span>${rest?RSYM(d):SYM(d)}</span><small>${rest?"הפסקה":d===.5?"½":d}</small></div>`).join("")}</div>
+      <p class="co-small">${[...new Set(r.p.map(([d,rest])=>NAME(d,rest)))].join(" · ")}</p>
+      <div class="co-ctrl"><label class="seglab">קצב <input type="range" min="50" max="120" step="2" value="${S.rbpm}" data-ear-in="rbpm" aria-label="קצב"><b dir="ltr" id="ear-rbpmv">${S.rbpm}</b></label></div>
+      <div class="row" id="rh-ctl">${R?"":`<button class="btn" data-ear="rdemo">♪ להקשיב לדוגמה</button><button class="btn main" data-ear="rgo">לתופף</button>`}</div>
+      <div id="rh-live">${R?rhLive():""}</div>
+      <p class="co-best">${best!=null?`השיא בתרגיל הזה: ${best}%`:""}</p></section>`;
+  }
+  function rhLive(){return`<div class="rh-live"><div class="rh-count" id="rh-count" aria-live="assertive">מוכנים…</div><button class="rh-tap" data-ear="tap" id="rh-tap">תופפו כאן</button></div>`}
+  function rhDemo(){const r=RH[S.rlv],spb=60/S.rbpm,o=onsets(r.p);if(!audio())return;cutSched();
+    for(let b=0;b<4;b++)click(b*spb,b===0);o.forEach(t=>wood(t*spb))}
+  function rhGo(){
+    const r=RH[S.rlv],spb=60/S.rbpm,o=onsets(r.p);if(!audio())return;
+    const t0=ctx.currentTime+.3;R={t0,spb,exp:[...o.map(x=>4+x),...o.map(x=>8+x)].map(b=>t0+b*spb),taps:[],end:t0+12*spb};
+    for(let b=0;b<12;b++)click(.3+b*spb,b%4===0);
+    const ctl=document.getElementById("rh-ctl");if(ctl)ctl.innerHTML="";const lv=document.getElementById("rh-live");if(lv)lv.innerHTML=rhLive();
+    for(let b=0;b<12;b++)R["c"+b]=setTimeout(()=>{const c=document.getElementById("rh-count");if(c)c.textContent=b<4?`${4-b}…`:b<8?"סיבוב 1":"סיבוב 2";},(.3+b*spb)*1000);
+    R.done=setTimeout(rhEnd,(.3+12*spb+.25)*1000);
+    document.getElementById("rh-tap")?.focus();
+  }
+  function rhTap(){if(!R||!ctx)return;const t=ctx.currentTime;R.taps.push(t);wood(0);const b=document.getElementById("rh-tap");if(b){b.classList.remove("hit");void b.offsetWidth;b.classList.add("hit")}}
+  function rhEnd(){if(!R)return;const tol=Math.max(.09,R.spb*.2),used=new Set();let hit=0;const marks=[];
+    R.exp.forEach(e=>{let best=-1,bd=9;R.taps.forEach((t,i)=>{if(used.has(i))return;const d=Math.abs(t-e);if(d<bd){bd=d;best=i}});
+      if(best>=0&&bd<=tol){used.add(best);hit++;marks.push(R.taps[best]-e<-tol/2?"early":R.taps[best]-e>tol/2?"late":"ok")}else marks.push("miss")});
+    const extra=R.taps.length-used.size,pct=Math.max(0,Math.round((hit-extra*.5)/R.exp.length*100));
+    for(let b=0;b<12;b++)clearTimeout(R["c"+b]);R=null;
+    const k="rh"+S.rlv;if(E().best[k]==null||pct>E().best[k]){E().best[k]=pct;save()}
+    const r=RH[S.rlv],n=onsets(r.p).length,lab={ok:"✓",early:"מוקדם",late:"מאוחר",miss:"✗"};
+    const rows=[0,1].map(rd=>`<div class="rh-res"><b>סיבוב ${rd+1}</b>${marks.slice(rd*n,rd*n+n).map(m=>`<span class="rh-m ${m}">${lab[m]}</span>`).join("")}</div>`).join("");
+    const lv=document.getElementById("rh-live");if(lv)lv.innerHTML=`<p class="ear-score" role="status"><b>${pct}%</b> בזמן</p>${rows}${extra>0?`<p class="co-small">${extra===1?"מכה אחת מיותרת":`${extra} מכות מיותרות`}. בהפסקה לא מתופפים.</p>`:""}`;
+    const ctl=document.getElementById("rh-ctl");if(ctl)ctl.innerHTML=`<button class="btn" data-ear="rdemo">♪ להקשיב לדוגמה</button><button class="btn main" data-ear="rgo">שוב</button>${pct>=90&&S.rlv<RH.length-1?`<button class="btn music" data-ear="rlv:${S.rlv+1}">לתרגיל הבא</button>`:""}`;
+  }
+
+  /* ---------- metronome + speed trainer ---------- */
+  function metroTab(){
+    const on=L&&L.kind==="metro";
+    return`<section class="sec trbox metro"><h2>מטרונום</h2>
+      <div class="mt-bpm"><button class="btn small" data-ear="bpm:-5" aria-label="פחות 5">−5</button><button class="btn small" data-ear="bpm:-1" aria-label="פחות 1">−1</button>
+      <div><b id="mt-v" dir="ltr">${S.bpm}</b><small>פעימות בדקה</small></div><button class="btn small" data-ear="bpm:1" aria-label="עוד 1">+1</button><button class="btn small" data-ear="bpm:5" aria-label="עוד 5">+5</button></div>
+      <input type="range" class="mt-range" min="40" max="208" value="${S.bpm}" data-ear-in="bpm" aria-label="קצב">
+      <div class="mt-beats" aria-hidden="true">${Array.from({length:S.beats},(_,i)=>`<i id="mt-b${i}"></i>`).join("")}</div>
+      <div class="co-ctrl"><div class="seg" role="group" aria-label="פעימות בתיבה">${[2,3,4,6].map(n=>`<button data-ear="beats:${n}" aria-pressed="${S.beats===n}">${n}/4</button>`).join("")}</div>
+      <label class="seglab"><input type="checkbox" data-ear-in="acc"${S.acc?" checked":""}> הדגשה על 1</label><button class="btn small" data-ear="taptempo">להקיש את הקצב</button></div>
+      <div class="row"><button class="btn main" data-ear="${on?"mstop":"mgo"}">${on?"■ לעצור":"▶ להתחיל"}</button></div></section>
+      <section class="sec trbox"><h2>מאמן מהירות</h2><p class="note-text">מתחילים לאט ונקי, והמטרונום מאיץ לבד מעט בכל כמה תיבות, עד קצב היעד. ככה מגיעים למהירות בלי לאבד דיוק.</p>
+      <div class="co-ctrl"><label class="seglab"><input type="checkbox" data-ear-in="tron"${S.tr.on?" checked":""}> להפעיל</label>
+      <label class="seglab">להוסיף <input type="number" min="1" max="10" value="${S.tr.step}" data-ear-in="trstep" class="mt-num"> פעימות</label>
+      <label class="seglab">כל <input type="number" min="1" max="16" value="${S.tr.every}" data-ear-in="trevery" class="mt-num"> תיבות</label>
+      <label class="seglab">עד <input type="number" min="41" max="208" value="${S.tr.to}" data-ear-in="trto" class="mt-num"></label></div>
+      <p class="co-small" id="mt-tr">${S.tr.on?`מ-${S.bpm} עד ${S.tr.to}, בקפיצות של ${S.tr.step}.`:"כבוי."}</p></section>`;
+  }
+  function metroGo(){let bar=0,bpm=S.bpm;const beats=S.beats;
+    loopStop();if(!audio())return;
+    const me={vis:[],kind:"metro"};L=me;let t=ctx.currentTime+.12,i=0;
+    const run=()=>{if(L!==me)return;while(t<ctx.currentTime+.18){const at=Math.max(0,t-ctx.currentTime),b=i%beats;
+        if(b===0&&i>0){bar++;if(S.tr.on&&bar%S.tr.every===0&&bpm<S.tr.to){bpm=Math.min(S.tr.to,bpm+S.tr.step);S.bpm=bpm;me.vis.push(setTimeout(()=>{const v=document.getElementById("mt-v");if(v)v.textContent=bpm;const r=document.querySelector(".mt-range");if(r)r.value=bpm},at*1000))}}
+        click(at,S.acc&&b===0);me.vis.push(setTimeout(()=>{for(let k=0;k<beats;k++){const e=document.getElementById("mt-b"+k);if(e)e.className=k===b?"on":""}},at*1000));if(me.vis.length>60)me.vis=me.vis.slice(-30);
+        t+=60/bpm;i++}};
+    me.timer=setInterval(run,25);run();
+  }
+  let taps=[];
+  function tapTempo(){const n=performance.now();taps=taps.filter(x=>n-x<2500);taps.push(n);if(taps.length>=3){const d=(taps[taps.length-1]-taps[0])/(taps.length-1);S.bpm=Math.max(40,Math.min(208,Math.round(60000/d)));const v=document.getElementById("mt-v");if(v)v.textContent=S.bpm;const r=document.querySelector(".mt-range");if(r)r.value=S.bpm;if(L&&L.kind==="metro")metroGo()}click(0,false)}
+
+  /* ---------- page ---------- */
+  const tabs=()=>`<div class="thtabs co-tabs" role="tablist">${[["ear","שמיעה"],["rhythm","קריאת קצב"],["metro","מטרונום"]].map(([k,t])=>`<button role="tab" aria-selected="${S.tab===k}" class="${S.tab===k?"on":""}" data-ear="tab:${k}">${t}</button>`).join("")}</div>`;
+  function render(){
+    const keep=L&&L.kind==="metro"&&S.tab==="metro";
+    if(!keep)loopStop();
+    const body=S.tab==="rhythm"?rhythmTab():S.tab==="metro"?metroTab():earTab();
+    const y=scrollY;app.querySelector("main.ear")&&S.keep?(app.innerHTML=pageHtml(body),scrollTo(0,y)):show(pageHtml(body));S.keep=false;
+    if(keep&&!L)metroGo();
+  }
+  const pageHtml=body=>`<main class="page ear"><button class="btn small back" data-go="home">חזרה לבית</button><div class="head-row"><h1>אוזן וקצב</h1></div>
+    <p class="tag">משחקי שמיעה, קריאת קצב עם תיפוף ומטרונום עם מאמן מהירות.</p>${tabs()}${body}</main>`;
+  function act(a,el){const[k,v]=a.split(":");
+    if(k==="tab"){G=null;if(R)rhStop();S.tab=v;render();return}
+    if(k==="start"){G={k:v,i:0,ok:0};newQ();S.keep=true;render();return}
+    if(k==="replay"){if(G&&G.q&&audio()){cutSched();G.q.play()}return}
+    if(k==="ans"){answer(v,el);return}
+    if(k==="back"){G=null;S.keep=true;render();return}
+    if(k==="rlv"){if(R)rhStop();S.rlv=+v;S.keep=true;render();return}
+    if(k==="rdemo"){rhDemo();return}
+    if(k==="rgo"){rhGo();return}
+    if(k==="tap"){rhTap();return}
+    if(k==="bpm"){S.bpm=Math.max(40,Math.min(208,S.bpm+(+v)));const e=document.getElementById("mt-v");if(e)e.textContent=S.bpm;const r=document.querySelector(".mt-range");if(r)r.value=S.bpm;if(L&&L.kind==="metro")metroGo();return}
+    if(k==="beats"){S.beats=+v;const on=L&&L.kind==="metro";loopStop();S.keep=true;render();if(on)metroGo();return}
+    if(k==="mgo"){metroGo();S.keep=true;render();return}
+    if(k==="mstop"){loopStop();S.keep=true;render();return}
+    if(k==="taptempo"){tapTempo();return}
+  }
+  function rhStop(){if(!R)return;for(let b=0;b<12;b++)clearTimeout(R["c"+b]);clearTimeout(R.done);R=null;cutSched()}
+  app.addEventListener("click",e=>{if(!document.querySelector("main.ear"))return;const b=e.target.closest("[data-ear]");if(!b)return;if(b.dataset.ear==="tap"&&e.detail!==0)return;e.preventDefault();act(b.dataset.ear,b)});
+  app.addEventListener("pointerdown",e=>{if(!document.querySelector("main.ear"))return;if(e.target.closest("#rh-tap")){e.preventDefault();rhTap()}},{passive:false});
+  app.addEventListener("input",e=>{if(!document.querySelector("main.ear"))return;const t=e.target.closest("[data-ear-in]");if(!t)return;const k=t.dataset.earIn;
+    if(k==="bpm"){S.bpm=+t.value;const v=document.getElementById("mt-v");if(v)v.textContent=S.bpm;if(L&&L.kind==="metro")metroGo()}
+    else if(k==="rbpm"){S.rbpm=+t.value;const v=document.getElementById("ear-rbpmv");if(v)v.textContent=S.rbpm}
+    else if(k.startsWith("tr")&&k!=="tron"){const n=Math.round(+t.value)||0;if(k==="trstep")S.tr.step=Math.max(1,Math.min(10,n));if(k==="trevery")S.tr.every=Math.max(1,Math.min(16,n));if(k==="trto")S.tr.to=Math.max(41,Math.min(208,n));const p=document.getElementById("mt-tr");if(p)p.textContent=S.tr.on?`מ-${S.bpm} עד ${S.tr.to}, בקפיצות של ${S.tr.step}.`:"כבוי."}});
+  app.addEventListener("change",e=>{if(!document.querySelector("main.ear"))return;const t=e.target.closest("[data-ear-in]");if(!t)return;
+    if(t.dataset.earIn==="acc")S.acc=t.checked;else if(t.dataset.earIn==="tron"){S.tr.on=t.checked;const p=document.getElementById("mt-tr");if(p)p.textContent=S.tr.on?`מ-${S.bpm} עד ${S.tr.to}, בקפיצות של ${S.tr.step}.`:"כבוי."}});
+  document.addEventListener("keydown",e=>{if(e.code==="Space"&&R&&document.querySelector("main.ear")){e.preventDefault();if(!e.repeat)rhTap()}});
+  function stop(){loopStop();rhStop();G=null}
+  return{page:render,stop,active:()=>!!(L||R||G),GAMES,RH,onsets,_S:S};
+})();
+
 
 /* ---------- songbook: chord sheets from the family Drive folder. Chords and structure only; the full page opens from Drive ---------- */
 const Book=(()=>{
@@ -6809,7 +7006,7 @@ const Shell=(()=>{
     ["home","בית",()=>I.home,["home"],1],
     ["map","מסלול",()=>I.path,["map","level","train","dict"],1],
     ["book","שירון",()=>icn("note"),["book","bsong","songs"],1],
-    ["coach","מאמן",()=>icn("hand"),["coach","fp","fpl"],1],
+    ["coach","מאמן",()=>icn("hand"),["coach","ear","fp","fpl"],1],
     ["th","אקדמיה",()=>icn("book"),["th","thm"],1],
     ["tuner","כיוון",()=>icn("tune"),["tuner","mic"],0],
     ["tr","תמלול",()=>icn("mic"),["tr"],0],
@@ -6912,6 +7109,7 @@ const FHome=(()=>{
       <div class="fh-tiles">
         ${tile("book",icn("note"),"שירון אקורדים",`${Book.DATA.length} שירים עם ליווי`)}
         ${tile("coach",icn("hand"),"מאמן הנגינה","מעברים, מקצבים, צליל נקי")}
+        ${tile("ear",icn("tune"),"אוזן וקצב","משחקי שמיעה, תיפוף ומטרונום")}
         ${tile("songs",icn("play"),"שירים בתווים",last?`אחרון: ${last.title}`:`${SONGS.length} מנגינות`)}
         ${tile("fp",icn("hand"),"פריטות",fpDone()?`${fpDone()} מתוך ${FP.LES.length}`:`${FP.LES.length} שיעורים`)}
         ${tile("th",icn("book"),"אקדמיית הצוואר",TH.count()?`${TH.count()} מתוך ${TH.M.length} מודולים`:"תאוריה ומעבדת שירים")}
@@ -6950,12 +7148,13 @@ function rerender(){
   else if(view.k==="th")TH.listPage();
   else if(view.k==="thm")TH.render();
   else if(view.k==="coach")Coach.page();
+  else if(view.k==="ear")Ear.page();
   else if(view.k==="book")Book.list();
   else if(view.k==="bsong")Book.song(view.id);
   try{Shell.update()}catch(e){}
 }
 /* ---------- routing: each main screen has its own #name, so Back and reload work ---------- */
-const ROUTES={home:"",songs:"songs",fp:"fp",th:"th",map:"map",train:"train",dict:"dict",tuner:"tuner",tr:"tr",coach:"coach",book:"book",progress:"progress",settings:"setup",mic:"mic",dev:"dev"};
+const ROUTES={home:"",songs:"songs",fp:"fp",th:"th",map:"map",train:"train",dict:"dict",tuner:"tuner",tr:"tr",coach:"coach",ear:"ear",book:"book",progress:"progress",settings:"setup",mic:"mic",dev:"dev"};
 function hashOf(v){if(Object.prototype.hasOwnProperty.call(ROUTES,v.k))return ROUTES[v.k];if(v.k==="thm"&&v.id)return"th-"+v.id;if(v.k==="level"&&v.id)return"level-"+v.id;if(v.k==="bsong"&&v.id)return"song-"+v.id;return null}
 function viewOf(h){h=(h||"").replace(/^#/,"");if(!h)return{k:"home"};for(const k in ROUTES)if(ROUTES[k]===h)return{k};
   let m=h.match(/^th-([a-z0-9]+)$/);if(m&&typeof TH!=="undefined"&&TH.M.some(x=>x.id===m[1]))return{k:"thm",id:m[1]};
@@ -6969,7 +7168,7 @@ navQuiet=true;try{applySettings();rerender()}catch(e){try{localStorage.setItem("
 {const v=viewOf(location.hash);if(v&&v.k==="thm"){navQuiet=true;TH.open(v.id)}}
 addEventListener("popstate",goHash);
 /* screen locked or app in background: release the microphone and stop playback; the screen redraws idle */
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&["hwy","fpl","lesson","thm","tuner","mic","tr","dev","coach","bsong"].includes(view.k)&&(Mic.stream||SCHED)){try{stopAll()}catch(e){}window.__redraw=true}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&["hwy","fpl","lesson","thm","tuner","mic","tr","dev","coach","ear","bsong"].includes(view.k)&&(Mic.stream||SCHED)){try{stopAll()}catch(e){}window.__redraw=true}
   else if(!document.hidden&&window.__redraw){window.__redraw=false;try{rerender()}catch(e){}}});
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 addEventListener("hashchange",goHash);
